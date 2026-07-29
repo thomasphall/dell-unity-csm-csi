@@ -1,0 +1,27 @@
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  name: iscsi-nic-REPLACE_NODE_HOSTNAME
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: REPLACE_NODE_HOSTNAME
+  desiredState:
+    interfaces:
+      - name: REPLACE_ISCSI_IFACE
+        description: Dedicated iSCSI / Unity storage network
+        type: ethernet
+        state: up
+        ipv4:
+          enabled: true
+          dhcp: false
+          address:
+            - ip: REPLACE_NODE_ISCSI_IP
+              prefix-length: REPLACE_PREFIX_LENGTH
+        ipv6:
+          enabled: false
+    # Optional: uncomment if Unity portals need an explicit route
+    # routes:
+    #   config:
+    #     - destination: REPLACE_UNITY_PORTAL_CIDR
+    #       next-hop-interface: REPLACE_ISCSI_IFACE
+    #       next-hop-address: REPLACE_STORAGE_GATEWAY
