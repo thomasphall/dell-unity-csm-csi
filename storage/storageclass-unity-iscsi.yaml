@@ -1,0 +1,14 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: unity-iscsi
+provisioner: csi-unity.dellemc.com
+reclaimPolicy: Delete
+allowVolumeExpansion: true
+volumeBindingMode: Immediate
+parameters:
+  protocol: iSCSI
+  arrayId: REPLACE_ARRAY_ID
+  storagepool: REPLACE_STORAGE_POOL
+  thinProvisioned: "true"
+  csi.storage.k8s.io/fstype: ext4
