@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - nmstate.yaml              # sync-wave-0
+  - machineconfigs.yaml       # sync-wave-1
+  - unity-ns.yaml             # sync-wave-2
+  - csm-operator.yaml         # sync-wave-3
+  - unity-secrets.yaml        # sync-wave-4
+  - csm-unity.yaml            # sync-wave-5
+  - storage.yaml              # sync-wave-6
+  - examples.yaml             # sync-wave-7
