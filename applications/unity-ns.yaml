@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dell-unity-ns
+  namespace: openshift-gitops
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: default
+  source:
+    repoURL: REPLACE_GIT_REPO_URL
+    targetRevision: REPLACE_GIT_REVISION
+    path: unity-ns
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: unity
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
